@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sbc-agi"
+version = "0.1.0"
+description = "Reproducible conservation genomics infrastructure for Catopuma badia"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "biopython>=1.85,<2",
+  "snakemake>=9.13.3,<10",
+  "PyYAML>=6.0.3,<7",
+  "jsonschema>=4.25.1,<5",
+  "fastapi>=0.121.0,<1",
+  "streamlit>=1.51.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.2,<10",
+  "ruff>=0.14.4,<1",
+  "mypy>=1.18.2,<2",
+  "types-PyYAML>=6.0.12.20250915",
+  "types-jsonschema>=4.25.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+check_untyped_defs = true
+warn_unused_ignores = true

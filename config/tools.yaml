@@ -1,0 +1,122 @@
+tools:
+  - name: OrthoFinder
+    description: Comparative orthology inference
+    website: https://github.com/davidemms/OrthoFinder
+    version: null
+    installation: External installation; configure locally
+    inputs: [protein FASTA]
+    outputs: [orthogroups, phylogenetic trees]
+    dependencies: [external sequence search and phylogeny tools]
+    status: not_configured
+    compatibility: Requires compatible protein sets and supported external tools
+    resources: Dataset-dependent CPU, memory, and storage
+  - name: HyPhy
+    description: Phylogenetic hypothesis testing
+    website: https://hyphy.org/
+    version: null
+    installation: External installation; configure locally
+    inputs: [sequence alignment, phylogenetic tree]
+    outputs: [JSON, tabular reports]
+    dependencies: []
+    status: not_configured
+    compatibility: Analysis-specific alignment and tree requirements
+    resources: Analysis-dependent CPU and memory
+  - name: InterProScan
+    description: Protein sequence classification
+    website: https://interproscan-docs.readthedocs.io/
+    version: null
+    installation: External installation and databases; configure locally
+    inputs: [protein FASTA]
+    outputs: [TSV, XML, JSON]
+    dependencies: [InterPro member databases]
+    status: not_configured
+    compatibility: Version-matched databases and supported runtime
+    resources: Substantial disk, CPU, and memory; dataset-dependent
+  - name: PANTHER
+    description: Protein family and function classification
+    website: https://www.pantherdb.org/
+    version: null
+    installation: External service or tools; configure locally
+    inputs: [protein identifiers, protein sequences]
+    outputs: [annotations, tabular reports]
+    dependencies: [PANTHER reference data]
+    status: not_configured
+    compatibility: Depends on selected PANTHER service or tool release
+    resources: Service or dataset-dependent
+  - name: BUSCO
+    description: Assessment of genome and gene set completeness
+    website: https://busco.ezlab.org/
+    version: null
+    installation: External installation and lineage datasets; configure locally
+    inputs: [genome FASTA, transcript FASTA, protein FASTA]
+    outputs: [summary reports, tables]
+    dependencies: [BUSCO lineage dataset, mode-dependent external tools]
+    status: not_configured
+    compatibility: Mode-appropriate input and lineage dataset
+    resources: Dataset and mode-dependent CPU, memory, and storage
+  - name: SnpEff
+    description: Variant effect annotation
+    website: https://pcingola.github.io/SnpEff/
+    version: null
+    installation: External installation and reference database; configure locally
+    inputs: [VCF]
+    outputs: [annotated VCF, reports]
+    dependencies: [Java, compatible reference annotation database]
+    status: not_configured
+    compatibility: Variants and annotation must match the reference assembly
+    resources: Dataset-dependent memory and storage
+  - name: SnpSift
+    description: Filtering and manipulation of genomic annotations
+    website: https://pcingola.github.io/SnpEff/snpsift/
+    version: null
+    installation: External installation; configure locally
+    inputs: [VCF]
+    outputs: [VCF, tabular data]
+    dependencies: [Java]
+    status: not_configured
+    compatibility: Input fields depend on the selected operation
+    resources: Dataset-dependent CPU and memory
+  - name: Ensembl VEP
+    description: Variant effect prediction
+    website: https://www.ensembl.org/info/docs/tools/vep/index.html
+    version: null
+    installation: External installation and reference data; configure locally
+    inputs: [VCF, supported variant formats]
+    outputs: [VCF, JSON, tabular annotations]
+    dependencies: [compatible reference annotation or cache]
+    status: not_configured
+    compatibility: Assembly and reference annotation must match input
+    resources: Dataset and cache-dependent CPU, memory, and storage
+  - name: PLINK
+    description: Population genetic data management and analysis
+    website: https://www.cog-genomics.org/plink/
+    version: null
+    installation: External installation; configure locally
+    inputs: [PLINK files, VCF]
+    outputs: [PLINK files, tabular reports]
+    dependencies: []
+    status: not_configured
+    compatibility: Version and analysis-specific genotype requirements
+    resources: Dataset-dependent CPU and memory
+  - name: ANGSD
+    description: Analysis of next-generation sequencing data
+    website: https://www.popgen.dk/angsd/
+    version: null
+    installation: External installation; configure locally
+    inputs: [BAM, CRAM]
+    outputs: [genotype likelihoods, analysis-specific tables]
+    dependencies: [HTSlib]
+    status: not_configured
+    compatibility: Reference and alignment formats must be compatible
+    resources: Dataset-dependent CPU, memory, and storage
+  - name: Biopython
+    description: Python tools for biological data processing
+    website: https://biopython.org/
+    version: null
+    installation: Python package dependency
+    inputs: [FASTA, GenBank, other supported formats]
+    outputs: [FASTA, GenBank, other supported formats]
+    dependencies: [Python]
+    status: not_configured
+    compatibility: Supported Python and Biopython versions
+    resources: Operation and dataset-dependent

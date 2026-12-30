@@ -1,0 +1,5 @@
+target_species: Catopuma badia
+species_file: species.yaml
+tools_file: tools.yaml
+schema_directory: schemas
+database: data/processed/sbc_agi.sqlite3
